@@ -1,0 +1,265 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'sushilgiri308@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isStr(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isValidSlug(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen && val.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidMediaUrl(url) {
+      return url is string && url.size() <= 1000 && (
+        url == '' ||
+        url.matches('^https://.*') ||
+        url.matches('^/src/assets/images/.*')
+      );
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+        'heroTitleEn', 'heroTitleNe', 'heroSubtitleEn', 'heroSubtitleNe',
+        'personalMessageEn', 'personalMessageNe',
+        'birthdayTitleEn', 'birthdayTitleNe', 'birthdaySubtitleEn', 'birthdaySubtitleNe',
+        'birthdayRevealEn', 'birthdayRevealNe',
+        'christmasTitleEn', 'christmasTitleNe', 'christmasNoteEn', 'christmasNoteNe',
+        'newYearTitleEn', 'newYearTitleNe', 'newYearNoteEn', 'newYearNoteNe',
+        'footerNoteEn', 'footerNoteNe', 'ownerId', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'heroTitleEn', 'heroTitleNe', 'heroSubtitleEn', 'heroSubtitleNe',
+        'personalMessageEn', 'personalMessageNe',
+        'birthdayTitleEn', 'birthdayTitleNe', 'birthdaySubtitleEn', 'birthdaySubtitleNe',
+        'birthdayRevealEn', 'birthdayRevealNe',
+        'christmasTitleEn', 'christmasTitleNe', 'christmasNoteEn', 'christmasNoteNe',
+        'newYearTitleEn', 'newYearTitleNe', 'newYearNoteEn', 'newYearNoteNe',
+        'footerNoteEn', 'footerNoteNe', 'ownerId', 'updatedAt'
+      ]) &&
+      isStr(data.heroTitleEn, 160) && isStr(data.heroTitleNe, 240) &&
+      isStr(data.heroSubtitleEn, 240) && isStr(data.heroSubtitleNe, 320) &&
+      isStr(data.personalMessageEn, 4000) && isStr(data.personalMessageNe, 5000) &&
+      isStr(data.birthdayTitleEn, 160) && isStr(data.birthdayTitleNe, 240) &&
+      isStr(data.birthdaySubtitleEn, 240) && isStr(data.birthdaySubtitleNe, 320) &&
+      isStr(data.birthdayRevealEn, 1200) && isStr(data.birthdayRevealNe, 1600) &&
+      isStr(data.christmasTitleEn, 160) && isStr(data.christmasTitleNe, 240) &&
+      isStr(data.christmasNoteEn, 2000) && isStr(data.christmasNoteNe, 2600) &&
+      isStr(data.newYearTitleEn, 160) && isStr(data.newYearTitleNe, 240) &&
+      isStr(data.newYearNoteEn, 2000) && isStr(data.newYearNoteNe, 2600) &&
+      isStr(data.footerNoteEn, 300) && isStr(data.footerNoteNe, 400) &&
+      isValidId(data.ownerId) && data.ownerId == request.auth.uid &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidChapter(data) {
+      return data.keys().hasAll([
+        'slug', 'order', 'titleEn', 'titleNe', 'subtitleEn', 'subtitleNe',
+        'bodyEn', 'bodyNe', 'published', 'ownerId', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'slug', 'order', 'titleEn', 'titleNe', 'subtitleEn', 'subtitleNe',
+        'bodyEn', 'bodyNe', 'published', 'ownerId', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidSlug(data.slug, 80) &&
+      data.order is number && data.order >= 0 && data.order <= 1000 &&
+      isStr(data.titleEn, 140) && isStr(data.titleNe, 200) &&
+      isStr(data.subtitleEn, 240) && isStr(data.subtitleNe, 320) &&
+      isStr(data.bodyEn, 3000) && isStr(data.bodyNe, 4000) &&
+      data.published is bool &&
+      isValidId(data.ownerId) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidMemory(data) {
+      return data.keys().hasAll([
+        'chapterSlug', 'mediaType', 'mediaUrl', 'titleEn', 'titleNe',
+        'captionEn', 'captionNe', 'dateLabel', 'order', 'published',
+        'ownerId', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'chapterSlug', 'mediaType', 'mediaUrl', 'titleEn', 'titleNe',
+        'captionEn', 'captionNe', 'dateLabel', 'order', 'published',
+        'ownerId', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidSlug(data.chapterSlug, 80) &&
+      data.mediaType in ['image', 'video'] &&
+      isValidMediaUrl(data.mediaUrl) &&
+      isStr(data.titleEn, 140) && isStr(data.titleNe, 200) &&
+      isStr(data.captionEn, 800) && isStr(data.captionNe, 1200) &&
+      isStr(data.dateLabel, 80) &&
+      data.order is number && data.order >= 0 && data.order <= 1000 &&
+      data.published is bool &&
+      isValidId(data.ownerId) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidLetter(data) {
+      return data.keys().hasAll([
+        'titleEn', 'titleNe', 'salutationEn', 'salutationNe',
+        'bodyEn', 'bodyNe', 'signoffEn', 'signoffNe',
+        'dateLabel', 'order', 'published', 'ownerId', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'titleEn', 'titleNe', 'salutationEn', 'salutationNe',
+        'bodyEn', 'bodyNe', 'signoffEn', 'signoffNe',
+        'dateLabel', 'order', 'published', 'ownerId', 'createdAt', 'updatedAt'
+      ]) &&
+      isStr(data.titleEn, 140) && isStr(data.titleNe, 200) &&
+      isStr(data.salutationEn, 140) && isStr(data.salutationNe, 200) &&
+      isStr(data.bodyEn, 4000) && isStr(data.bodyNe, 5000) &&
+      isStr(data.signoffEn, 160) && isStr(data.signoffNe, 240) &&
+      isStr(data.dateLabel, 80) &&
+      data.order is number && data.order >= 0 && data.order <= 1000 &&
+      data.published is bool &&
+      isValidId(data.ownerId) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidGift(data) {
+      return data.keys().hasAll([
+        'category', 'titleEn', 'titleNe', 'messageEn', 'messageNe',
+        'accentColor', 'order', 'published', 'ownerId', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'category', 'titleEn', 'titleNe', 'messageEn', 'messageNe',
+        'accentColor', 'order', 'published', 'ownerId', 'createdAt', 'updatedAt'
+      ]) &&
+      data.category in ['birthday', 'christmas', 'friendship', 'memory', 'letter', 'rose'] &&
+      isStr(data.titleEn, 140) && isStr(data.titleNe, 200) &&
+      isStr(data.messageEn, 1800) && isStr(data.messageNe, 2400) &&
+      isStr(data.accentColor, 16) &&
+      data.order is number && data.order >= 0 && data.order <= 1000 &&
+      data.published is bool &&
+      isValidId(data.ownerId) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    match /siteSettings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'main';
+      allow create: if isAdmin() && isValidId(settingId) && settingId == 'main' &&
+        isValidSiteSettings(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(settingId) && settingId == 'main' &&
+        isValidSiteSettings(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'heroTitleEn', 'heroTitleNe', 'heroSubtitleEn', 'heroSubtitleNe',
+          'personalMessageEn', 'personalMessageNe',
+          'birthdayTitleEn', 'birthdayTitleNe', 'birthdaySubtitleEn', 'birthdaySubtitleNe',
+          'birthdayRevealEn', 'birthdayRevealNe',
+          'christmasTitleEn', 'christmasTitleNe', 'christmasNoteEn', 'christmasNoteNe',
+          'newYearTitleEn', 'newYearTitleNe', 'newYearNoteEn', 'newYearNoteNe',
+          'footerNoteEn', 'footerNoteNe', 'ownerId', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /chapters/{chapterId} {
+      allow get: if isValidId(chapterId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(chapterId) && isValidChapter(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(chapterId) && isValidChapter(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'order', 'titleEn', 'titleNe', 'subtitleEn', 'subtitleNe',
+          'bodyEn', 'bodyNe', 'published', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(chapterId);
+    }
+
+    match /memories/{memoryId} {
+      allow get: if isValidId(memoryId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(memoryId) && isValidMemory(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(memoryId) && isValidMemory(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'chapterSlug', 'mediaType', 'mediaUrl', 'titleEn', 'titleNe',
+          'captionEn', 'captionNe', 'dateLabel', 'order', 'published', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(memoryId);
+    }
+
+    match /letters/{letterId} {
+      allow get: if isValidId(letterId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(letterId) && isValidLetter(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(letterId) && isValidLetter(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'titleEn', 'titleNe', 'salutationEn', 'salutationNe',
+          'bodyEn', 'bodyNe', 'signoffEn', 'signoffNe',
+          'dateLabel', 'order', 'published', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(letterId);
+    }
+
+    match /gifts/{giftId} {
+      allow get: if isValidId(giftId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(giftId) && isValidGift(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(giftId) && isValidGift(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'category', 'titleEn', 'titleNe', 'messageEn', 'messageNe',
+          'accentColor', 'order', 'published', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(giftId);
+    }
+
+    match /admins/{adminId} {
+      allow get: if isVerified() && isValidId(adminId) && request.auth.uid == adminId;
+      allow create, update, delete, list: if false;
+    }
+  }
+}

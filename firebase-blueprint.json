@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "Site Settings",
+      "description": "Editable bilingual hero, celebration titles, personal letter, and footer copy for A World of Magic — Sanju & Puntu Sis.",
+      "type": "object",
+      "properties": {
+        "heroTitleEn": { "type": "string", "maxLength": 160 },
+        "heroTitleNe": { "type": "string", "maxLength": 240 },
+        "heroSubtitleEn": { "type": "string", "maxLength": 240 },
+        "heroSubtitleNe": { "type": "string", "maxLength": 320 },
+        "personalMessageEn": { "type": "string", "maxLength": 4000 },
+        "personalMessageNe": { "type": "string", "maxLength": 5000 },
+        "birthdayTitleEn": { "type": "string", "maxLength": 160 },
+        "birthdayTitleNe": { "type": "string", "maxLength": 240 },
+        "birthdaySubtitleEn": { "type": "string", "maxLength": 240 },
+        "birthdaySubtitleNe": { "type": "string", "maxLength": 320 },
+        "birthdayRevealEn": { "type": "string", "maxLength": 1200 },
+        "birthdayRevealNe": { "type": "string", "maxLength": 1600 },
+        "christmasTitleEn": { "type": "string", "maxLength": 160 },
+        "christmasTitleNe": { "type": "string", "maxLength": 240 },
+        "christmasNoteEn": { "type": "string", "maxLength": 2000 },
+        "christmasNoteNe": { "type": "string", "maxLength": 2600 },
+        "newYearTitleEn": { "type": "string", "maxLength": 160 },
+        "newYearTitleNe": { "type": "string", "maxLength": 240 },
+        "newYearNoteEn": { "type": "string", "maxLength": 2000 },
+        "newYearNoteNe": { "type": "string", "maxLength": 2600 },
+        "footerNoteEn": { "type": "string", "maxLength": 300 },
+        "footerNoteNe": { "type": "string", "maxLength": 400 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "heroTitleEn",
+        "heroTitleNe",
+        "heroSubtitleEn",
+        "heroSubtitleNe",
+        "personalMessageEn",
+        "personalMessageNe",
+        "birthdayTitleEn",
+        "birthdayTitleNe",
+        "birthdaySubtitleEn",
+        "birthdaySubtitleNe",
+        "birthdayRevealEn",
+        "birthdayRevealNe",
+        "christmasTitleEn",
+        "christmasTitleNe",
+        "christmasNoteEn",
+        "christmasNoteNe",
+        "newYearTitleEn",
+        "newYearTitleNe",
+        "newYearNoteEn",
+        "newYearNoteNe",
+        "footerNoteEn",
+        "footerNoteNe",
+        "ownerId",
+        "updatedAt"
+      ]
+    },
+    "Chapter": {
+      "title": "Friendship Chapter",
+      "description": "Ordered bilingual storytelling chapter for the friendship journey.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "order": { "type": "number" },
+        "titleEn": { "type": "string", "maxLength": 140 },
+        "titleNe": { "type": "string", "maxLength": 200 },
+        "subtitleEn": { "type": "string", "maxLength": 240 },
+        "subtitleNe": { "type": "string", "maxLength": 320 },
+        "bodyEn": { "type": "string", "maxLength": 3000 },
+        "bodyNe": { "type": "string", "maxLength": 4000 },
+        "published": { "type": "boolean" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "order",
+        "titleEn",
+        "titleNe",
+        "subtitleEn",
+        "subtitleNe",
+        "bodyEn",
+        "bodyNe",
+        "published",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Memory": {
+      "title": "Gallery Memory",
+      "description": "Photo or video memory card with bilingual caption and optional date label.",
+      "type": "object",
+      "properties": {
+        "chapterSlug": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "mediaUrl": { "type": "string", "maxLength": 1000 },
+        "titleEn": { "type": "string", "maxLength": 140 },
+        "titleNe": { "type": "string", "maxLength": 200 },
+        "captionEn": { "type": "string", "maxLength": 800 },
+        "captionNe": { "type": "string", "maxLength": 1200 },
+        "dateLabel": { "type": "string", "maxLength": 80 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "chapterSlug",
+        "mediaType",
+        "mediaUrl",
+        "titleEn",
+        "titleNe",
+        "captionEn",
+        "captionNe",
+        "dateLabel",
+        "order",
+        "published",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Letter": {
+      "title": "Interactive Letter",
+      "description": "Bilingual wax-sealed letter from Sanju to Puntu Sis.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string", "maxLength": 140 },
+        "titleNe": { "type": "string", "maxLength": 200 },
+        "salutationEn": { "type": "string", "maxLength": 140 },
+        "salutationNe": { "type": "string", "maxLength": 200 },
+        "bodyEn": { "type": "string", "maxLength": 4000 },
+        "bodyNe": { "type": "string", "maxLength": 5000 },
+        "signoffEn": { "type": "string", "maxLength": 160 },
+        "signoffNe": { "type": "string", "maxLength": 240 },
+        "dateLabel": { "type": "string", "maxLength": 80 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "titleEn",
+        "titleNe",
+        "salutationEn",
+        "salutationNe",
+        "bodyEn",
+        "bodyNe",
+        "signoffEn",
+        "signoffNe",
+        "dateLabel",
+        "order",
+        "published",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Gift": {
+      "title": "Interactive Gift Box",
+      "description": "Bilingual animated gift box revealing a heartfelt friendship message.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["birthday", "christmas", "friendship", "memory", "letter"]
+        },
+        "titleEn": { "type": "string", "maxLength": 140 },
+        "titleNe": { "type": "string", "maxLength": 200 },
+        "messageEn": { "type": "string", "maxLength": 1800 },
+        "messageNe": { "type": "string", "maxLength": 2400 },
+        "accentColor": { "type": "string", "maxLength": 16 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "category",
+        "titleEn",
+        "titleNe",
+        "messageEn",
+        "messageNe",
+        "accentColor",
+        "order",
+        "published",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "Admin Record",
+      "description": "Authorized owner record enabling admin panel mutations.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["owner"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global bilingual site copy and celebration settings."
+    },
+    "/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/Chapter" },
+      "description": "Ordered friendship journey chapters."
+    },
+    "/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/Memory" },
+      "description": "Published and draft photo/video memories."
+    },
+    "/letters/{letterId}": {
+      "schema": { "$ref": "#/entities/Letter" },
+      "description": "Interactive wax-sealed letters."
+    },
+    "/gifts/{giftId}": {
+      "schema": { "$ref": "#/entities/Gift" },
+      "description": "Interactive ribbon-wrapped gift boxes."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin owner records."
+    }
+  }
+}

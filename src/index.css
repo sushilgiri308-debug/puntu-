@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
+  --font-script: "Caveat", "Noto Serif Devanagari", cursive;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --color-obsidian: #0B090A;
+  --color-obsidian-soft: #120A0D;
+  --color-velvet-burgundy: #2B0A14;
+  --color-velvet-rose: #8C1D35;
+  --color-evergreen: #0A2218;
+  --color-evergreen-deep: #061D15;
+  --color-champagne: #D9B668;
+  --color-champagne-light: #F0D080;
+  --color-ivory: #F6F1E7;
+  --color-ivory-muted: #C9B38C;
+  --color-stone-warm: #A8998C;
+  --color-blush: #F59DB4;
+}
+
+@layer base {
+  html {
+    background-color: #0B090A;
+    color: #F6F1E7;
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #0B090A;
+    color: #F6F1E7;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-script {
+    font-family: var(--font-script);
+  }
+
+  .lang-ne h1,
+  .lang-ne h2,
+  .lang-ne h3,
+  .lang-ne .font-display {
+    font-family: "Noto Serif Devanagari", "Cormorant Garamond", serif;
+  }
+
+  .lang-ne {
+    font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+/* Editorial hairlines and champagne gold shimmer */
+.hairline-gold {
+  border-color: rgba(217, 182, 104, 0.22);
+}
+
+.text-champagne-shimmer {
+  background: linear-gradient(
+    115deg,
+    #C39537 0%,
+    #F6E3A6 28%,
+    #D9B668 50%,
+    #FFF4D6 72%,
+    #B68932 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: scene-shimmer-2027 7s ease-in-out infinite;
+}
+
+@keyframes scene-shimmer-2027 {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+@keyframes scene-candle-flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.94;
+  }
+  50% {
+    transform: scale(1.06, 0.96) rotate(1.5deg);
+    opacity: 1;
+  }
+}
+
+@keyframes scene-snow-drift {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  100% {
+    transform: translate3d(24px, 105vh, 0);
+  }
+}
+
+@keyframes gift-float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes scene-fairy-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes scene-ken-burns-a {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.ken-burns-subtle {
+  animation: scene-ken-burns-a 26s ease-in-out infinite alternate;
+}
+
+.gift-float {
+  animation: gift-float-slow 5.5s ease-in-out infinite;
+}
+
+.fairy-twinkle {
+  animation: scene-fairy-twinkle 3.2s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B090A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 182, 104, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 182, 104, 0.5);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .text-champagne-shimmer,
+  .ken-burns-subtle,
+  .gift-float,
+  .fairy-twinkle {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
